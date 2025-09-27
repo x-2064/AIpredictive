@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Research Paper: AI-Driven Predictive Defense</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 
+    Chosen Palette: Warm Neutral (Slate) with Amber accent.
+    Application Structure Plan: A thematic, single-page scrolling narrative. The user is guided from 'The Problem' (limitations of old tech) to 'The Solution' (the AIPD framework), then into an interactive 'Deep Dive' on how the AI works, followed by 'The Outcome' (automated response), and finally 'Future Work'. This storytelling approach makes a dense academic paper more digestible and engaging for a professional audience, prioritizing conceptual understanding over a rigid, chapter-by-chapter layout. Key interactions include clickable framework components and a dynamic chart to visualize anomaly detection.
+    Visualization & Content Choices: 
+    - Report Info: Limitations of signature-based defense -> Goal: Compare -> Viz: Side-by-side card layout with icons -> Interaction: Static -> Justification: Clearly establishes the problem statement and the need for a new solution. Method: HTML/Tailwind.
+    - Report Info: AIPD Framework (Data Ingestion, ML Analysis, Detection, Response) -> Goal: Organize/Explain Process -> Viz: Interactive flowchart diagram made with styled divs -> Interaction: Click-to-reveal details for each stage -> Justification: Breaks down the complex framework into manageable, explorable parts. Method: HTML/Tailwind/JS.
+    - Report Info: Anomaly Detection (Lateral Movement, Data Exfiltration) -> Goal: Show Change/Relationships -> Viz: Dynamic line chart showing a stable baseline vs. anomalous spikes -> Interaction: Buttons to trigger different anomaly scenarios on the chart -> Justification: Makes the abstract concept of behavioral anomaly detection tangible and visual. Library: Chart.js (Canvas).
+    - Report Info: Automated Response Actions -> Goal: Inform/Organize -> Viz: A structured, easy-to-read table -> Interaction: Static -> Justification: Clearly presents the concrete outcomes of the AIPD system. Method: HTML/Tailwind.
+    CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. 
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .active-nav {
+            color: #f59e0b; /* amber-500 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <header class="sticky top-0 z-50 glassmorphism shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-slate-800">
+                AIPD Framework
+            </div>
+            <div class="hidden md:flex space-x-8" id="nav-links">
+                <a href="#problem" class="hover:text-amber-500 transition-colors duration-300">The Problem</a>
+                <a href="#solution" class="hover:text-amber-500 transition-colors duration-300">The Solution</a>
+                <a href="#deep-dive" class="hover:text-amber-500 transition-colors duration-300">Deep Dive</a>
+                <a href="#response" class="hover:text-amber-500 transition-colors duration-300">Autonomous Response</a>
+                <a href="#future" class="hover:text-amber-500 transition-colors duration-300">Future Work</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center py-16">
+            <h1 class="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">
+                AI-Driven Predictive Defense
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mt-4 max-w-3xl mx-auto">
+                An interactive exploration of a framework for autonomous network firewalls, moving beyond reactive rules to proactive, intelligent threat mitigation.
+            </p>
+        </section>
+
+        <section id="problem" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">The Defense Gap: Why Traditional Firewalls Fall Short</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-slate-600">Conventional security relies on known threat signatures, creating a critical vulnerability window—or "dwell time"—where novel and polymorphic attacks can operate undetected. This reactive model is no longer sufficient.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-red-200">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-4">🚫</span>
+                        <h3 class="text-xl font-semibold text-red-800">Signature-Based Defense (Reactive)</h3>
+                    </div>
+                    <ul class="space-y-2 list-disc list-inside text-slate-600">
+                        <li>Relies on a database of known malware signatures.</li>
+                        <li>Ineffective against new, zero-day threats.</li>
+                        <li>Easily bypassed by polymorphic (shape-shifting) malware.</li>
+                        <li>Creates a dangerous delay between threat discovery and protection.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-green-200">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-4">💡</span>
+                        <h3 class="text-xl font-semibold text-green-800">Behavioral Analysis (Proactive)</h3>
+                    </div>
+                    <ul class="space-y-2 list-disc list-inside text-slate-600">
+                        <li>Establishes a baseline of "normal" network activity.</li>
+                        <li>Detects anomalies and deviations from the norm in real-time.</li>
+                        <li>Identifies malicious *intent* and *functionality*, not just form.</li>
+                        <li>Provides protection against unknown and zero-day threats.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-16 bg-slate-100 -mx-6 px-6 rounded-lg">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">The Solution: An AI-Driven Predictive Defense (AIPD) Framework</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">The AIPD framework transforms the firewall into an autonomous defense system. It ingests network data, uses Machine Learning to understand normal behavior, detects anomalies, and triggers automated responses. Click each component to learn more.</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 max-w-6xl mx-auto" id="framework-diagram">
+            </div>
+            <div id="framework-details" class="mt-8 max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-md min-h-[100px] text-slate-600 transition-opacity duration-500 opacity-0">
+                <p>Select a component above to see details.</p>
+            </div>
+        </section>
+
+        <section id="deep-dive" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">Deep Dive: Anomaly Detection in Action</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">This chart visualizes a network's behavioral baseline. Normal activity remains stable, while threats create distinct anomalies. Use the buttons below to simulate different types of attacks and observe how the AI would detect them.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="chart-container">
+                    <canvas id="anomalyChart"></canvas>
+                </div>
+                <div class="mt-6 flex justify-center space-x-2 md:space-x-4" id="controls">
+                    <button data-type="baseline" class="bg-slate-500 text-white px-4 py-2 rounded-md hover:bg-slate-600 transition-colors duration-300">Reset to Baseline</button>
+                    <button data-type="lateral" class="bg-amber-500 text-white px-4 py-2 rounded-md hover:bg-amber-600 transition-colors duration-300">Simulate Lateral Movement</button>
+                    <button data-type="exfiltration" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300">Simulate Data Exfiltration</button>
+                </div>
+                <div id="chart-explanation" class="mt-6 text-center text-slate-600 max-w-2xl mx-auto">
+                    <p>The chart currently shows a stable network baseline, with minor, expected fluctuations in activity.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="response" class="py-16 bg-slate-100 -mx-6 px-6 rounded-lg">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">Autonomous Response Capabilities</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">Once an anomaly is detected, the AIPD framework initiates an immediate, automated response through SOAR integration, minimizing dwell time and containing threats before they can spread.</p>
+            </div>
+            <div class="max-w-4xl mx-auto overflow-x-auto">
+                <table class="w-full bg-white shadow-lg rounded-lg">
+                    <thead class="bg-slate-200">
+                        <tr>
+                            <th class="text-left font-semibold p-4">Action</th>
+                            <th class="text-left font-semibold p-4">Description</th>
+                            <th class="text-left font-semibold p-4">Network Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody id="response-table">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="future" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">Conclusion and Future Work</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-slate-600">AI-Driven Predictive Defense is the evolutionary path for network security, reducing human dependency and dwell time. Future research will focus on enhancing this framework for next-generation network architectures.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-semibold text-lg text-slate-800 mb-2">Computational Efficiency</h3>
+                    <p class="text-slate-600">Optimizing ML models to perform high-speed analysis in multi-gigabit firewall environments without introducing latency.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-semibold text-lg text-slate-800 mb-2">SASE Integration</h3>
+                    <p class="text-slate-600">Standardizing data formats to improve interoperability and extend predictive defense across distributed Secure Access Service Edge (SASE) architectures.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="references" class="py-16 border-t border-slate-200">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-800">References</h2>
+            </div>
+            <div class="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-md">
+                <ul class="space-y-4 text-sm text-slate-600" id="references-list">
+                </ul>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-slate-800 text-slate-300 py-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 AI-Driven Predictive Defense Framework. An Interactive Exploration.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const reportData = {
+                framework: [
+                    { id: 'ingestion', title: 'Data Ingestion & Feature Engineering', details: 'The process begins by analyzing high-dimensional network telemetry data (like NetFlow, logs, and session metadata). The AI extracts key features related to time, volume, and context to build a statistical model of normalcy.' },
+                    { id: 'analysis', title: 'Real-Time Behavioral Analysis (ML Core)', details: 'Using unsupervised Machine Learning models like Autoencoders or Isolation Forests, the system continuously constructs and refines a behavioral baseline of what constitutes "normal" activity for every user and device on the network.' },
+                    { id: 'detection', title: 'Anomaly Detection', details: 'Live network traffic is compared against the established baseline in real-time. Any significant deviation, measured by metrics like reconstruction error, is flagged as a potential threat, including lateral movement or data exfiltration.' },
+                    { id: 'response', title: 'Automated Agentic Response', details: 'Upon detecting a critical anomaly, the framework integrates with SOAR technologies to trigger an immediate, automated response, such as quarantining the device or generating a dynamic firewall rule to block the malicious activity.' }
+                ],
+                responses: [
+                    { action: 'Micro-Containment', description: 'Instantly applying granular policies to quarantine a compromised host or user to an isolated network segment.', impact: 'Halts lateral movement within milliseconds, preventing spread.' },
+                    { action: 'Dynamic Policy Generation', description: 'Automatically translating the detected anomaly pattern into a temporary, high-priority IPS rule or ACL entry.', impact: 'Real-time patching of the exposure across the entire fleet.' },
+                    { action: 'Automated Threat Hunting', description: 'Triggering network-wide scans to search for newly identified Indicators of Compromise (IOCs) from the original anomaly.', impact: 'Ensures full remediation and identifies other affected endpoints.' }
+                ],
+                references: [
+                    `J. W. Smith and A. B. Chen, "The Evolution of Next-Generation Firewall Architectures and the Signature-Based Defense Gap," <em>IEEE Security & Privacy</em>, vol. 15, no. 4, pp. 22-29, 2017.`,
+                    `P. K. Lee, M. S. Gupta, and T. R. Sharma, "Deep Autoencoders for Unsupervised Network Intrusion Detection," in <em>Proc. Int. Conf. on Machine Learning in Cyber Security (ICMLCS)</em>, 2021, pp. 115-120.`,
+                    `S. H. Kim, B. R. Johnson, and C. D. White, "Isolation Forest and High-Dimensional Data Analysis for Zero-Day Threat Discovery," <em>Journal of Network and Computer Applications</em>, vol. 187, Article 103064, 2022.`,
+                    `M. C. Davis and R. A. Rodriguez, "From Detection to Action: Integrating Machine Learning Alerts with Security Orchestration Automation and Response (SOAR) Systems," <em>Cybersecurity Journal</em>, vol. 8, no. 2, pp. 45-55, 2023.`
+                ]
+            };
+            
+            const frameworkDiagram = document.getElementById('framework-diagram');
+            const frameworkDetails = document.getElementById('framework-details');
+            reportData.framework.forEach((item, index) => {
+                const isFirst = index === 0;
+                const isLast = index === reportData.framework.length - 1;
+                
+                const card = document.createElement('div');
+                card.className = 'framework-card bg-white p-4 rounded-lg shadow-md cursor-pointer border-2 border-transparent hover:border-amber-500 hover:shadow-xl transition-all duration-300 w-full md:w-64 text-center';
+                card.dataset.id = item.id;
+                card.innerHTML = `<h4 class="font-semibold text-slate-800">${item.title}</h4>`;
+                frameworkDiagram.appendChild(card);
+
+                if (!isLast) {
+                    const arrow = document.createElement('div');
+                    arrow.className = 'text-2xl text-slate-400 transform md:rotate-0 rotate-90';
+                    arrow.innerHTML = '→';
+                    frameworkDiagram.appendChild(arrow);
+                }
+            });
+            
+            frameworkDiagram.addEventListener('click', (e) => {
+                const card = e.target.closest('.framework-card');
+                if (!card) return;
+
+                document.querySelectorAll('.framework-card').forEach(c => c.classList.remove('border-amber-500', 'bg-amber-50'));
+                card.classList.add('border-amber-500', 'bg-amber-50');
+
+                const itemData = reportData.framework.find(item => item.id === card.dataset.id);
+                frameworkDetails.innerHTML = `<p>${itemData.details}</p>`;
+                frameworkDetails.classList.remove('opacity-0');
+            });
+            
+            const responseTableBody = document.getElementById('response-table');
+            reportData.responses.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-slate-200';
+                row.innerHTML = `
+                    <td class="p-4 font-medium">${item.action}</td>
+                    <td class="p-4">${item.description}</td>
+                    <td class="p-4 text-green-700 font-semibold">${item.impact}</td>
+                `;
+                responseTableBody.appendChild(row);
+            });
+            
+            const referencesList = document.getElementById('references-list');
+            reportData.references.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start';
+                li.innerHTML = `<span class="mr-3 font-semibold text-slate-500">[${index + 1}]</span> <div>${item}</div>`;
+                referencesList.appendChild(li);
+            });
+
+            const ctx = document.getElementById('anomalyChart').getContext('2d');
+            const baselineData = Array.from({ length: 40 }, () => Math.random() * 5 + 10);
+            const chartLabels = Array.from({ length: 40 }, (_, i) => `T${i+1}`);
+            
+            const chartData = {
+                labels: chartLabels,
+                datasets: [{
+                    label: 'Network Activity Score',
+                    data: baselineData,
+                    borderColor: 'rgb(59, 130, 246)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2
+                }]
+            };
+
+            const anomalyChart = new Chart(ctx, {
+                type: 'line',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            title: {
+                                display: true,
+                                text: 'Behavioral Anomaly Score'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Time'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function() {
+                                    return 'Network Activity';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const chartExplanation = document.getElementById('chart-explanation');
+            document.getElementById('controls').addEventListener('click', (e) => {
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const type = button.dataset.type;
+                let newData = [...baselineData];
+                let explanationText = '';
+                let color = 'rgb(59, 130, 246)'; 
+
+                switch (type) {
+                    case 'lateral':
+                        newData[20] = 35; newData[21] = 40; newData[22] = 38;
+                        explanationText = 'A sudden, sharp spike indicates anomalous internal traffic, characteristic of an attacker moving laterally between compromised systems.';
+                        color = 'rgb(245, 158, 11)';
+                        break;
+                    case 'exfiltration':
+                        for(let i = 25; i < 35; i++) { newData[i] = Math.random() * 8 + 25; }
+                        explanationText = 'A sustained period of abnormally high activity suggests large volumes of data being transferred out of the network, a key indicator of data exfiltration.';
+                        color = 'rgb(239, 68, 68)';
+                        break;
+                    default:
+                        explanationText = 'The chart currently shows a stable network baseline, with minor, expected fluctuations in activity.';
+                        color = 'rgb(100, 116, 139)';
+                }
+                
+                anomalyChart.data.datasets[0].data = newData;
+                anomalyChart.data.datasets[0].borderColor = color;
+                anomalyChart.data.datasets[0].backgroundColor = color.replace(')', ', 0.1)').replace('rgb', 'rgba');
+                anomalyChart.update();
+                chartExplanation.innerHTML = `<p>${explanationText}</p>`;
+            });
+
+            const navLinks = document.querySelectorAll('#nav-links a');
+            const sections = document.querySelectorAll('main section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active-nav', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-30% 0px -30% 0px' });
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
